@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { CatalogImageController } from './catalog-image.controller';
 import { AuthModule } from '../auth/auth.module';
 import { DocumentsModule } from '../documents/documents.module';
 import { UsersModule } from '../users/users.module';
@@ -19,6 +20,7 @@ import { GetObjectHandler } from './queries/get-object.handler';
 @Module({
   imports: [AuthModule, DocumentsModule, UsersModule],
   controllers: [
+    CatalogImageController,
     ContentAssetController,
     ContentAssetUploadController,
     ObjectController,

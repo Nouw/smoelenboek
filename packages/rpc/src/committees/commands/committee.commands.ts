@@ -5,6 +5,7 @@ export class CreateCommitteeCommand {
     public readonly name: string,
     public readonly actorUserId: string,
     public readonly imageUrl: string | null = null,
+    public readonly id?: string,
   ) {}
 }
 

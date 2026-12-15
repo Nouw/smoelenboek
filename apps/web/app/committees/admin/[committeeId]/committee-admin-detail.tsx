@@ -41,6 +41,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 
+import { useCatalogImageSave } from '@/components/catalog-image-field';
 import { trpc } from '@/app/trpc';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { useI18n, type TranslationKey } from '@/lib/i18n';
@@ -126,9 +127,10 @@ export function CommitteeAdminDetail({
     };
   }
 
-  const updateCommittee = trpc.committees.update.useMutation(
-    mutationOptions(t('committees.admin.updated')),
-  );
+  const updateOptions = mutationOptions(t('committees.admin.updated'));
+  const updateCommittee = trpc.committees.update.useMutation(updateOptions);
+  const saveImage = useCatalogImageSave('committee', updateOptions);
+  const saving = updateCommittee.isPending || saveImage.isPending;
   const archiveCommittee = trpc.committees.archive.useMutation(
     mutationOptions(t('committees.admin.archived')),
   );
@@ -181,6 +183,12 @@ export function CommitteeAdminDetail({
     const name = String(data.get('name') ?? '').trim();
     const imageUrl = String(data.get('imageUrl') ?? '').trim();
     if (!name) return;
+    const file = data.get('file');
+    if (file instanceof File && file.size) {
+      data.set('id', committee.id);
+      saveImage.mutate(data);
+      return;
+    }
     updateCommittee.mutate({
       id: committee.id,
       name,
@@ -298,12 +306,12 @@ export function CommitteeAdminDetail({
                 <Button
                   type="submit"
                   className="w-full"
-                  disabled={updateCommittee.isPending}
+                  disabled={saving}
                 >
-                  {updateCommittee.isPending ? (
+                  {saving ? (
                     <Loader2 className="animate-spin" />
                   ) : null}
-                  {updateCommittee.isPending
+                  {saving
                     ? t('committees.admin.saving')
                     : t('committees.admin.save')}
                 </Button>

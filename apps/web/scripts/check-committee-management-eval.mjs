@@ -48,6 +48,8 @@ const [
   readFile(new URL('lib/i18n.tsx', root), 'utf8'),
 ]);
 
+const imageField = await readFile(new URL('components/catalog-image-field.tsx', root), 'utf8');
+
 const criteria = [
   ['Admin workspace is discoverable', /nav\.manageCommittees/.test(sidebar)],
   [
@@ -65,7 +67,7 @@ const criteria = [
   ],
   [
     'Banner URL can be updated and is publicly rendered',
-    /name="imageUrl"/.test(list) && /committee\.imageUrl/.test(publicDetail),
+    /<CatalogImageField/.test(list) && /name="imageUrl"/.test(imageField) && /committee\.imageUrl/.test(publicDetail),
   ],
   [
     'Any valid season can be selected',

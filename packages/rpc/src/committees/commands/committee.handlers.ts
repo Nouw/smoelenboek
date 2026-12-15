@@ -56,7 +56,7 @@ export class CreateCommitteeHandler
 
     const event = CommitteeCreatedEvent.create(
       {
-        committeeId: randomUUID(),
+        committeeId: command.id ?? randomUUID(),
         name: command.name,
         imageUrl: command.imageUrl,
         archivedAt: null,
