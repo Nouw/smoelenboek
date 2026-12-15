@@ -1,3 +1,11 @@
+# [1.8.0](https://github.com/Nouw/smoelenboek/compare/v1.7.0...v1.8.0) (2026-12-15)
+
+
+### Features
+
+* add optional VCP contact descriptions ([ab3fd53](https://github.com/Nouw/smoelenboek/commit/ab3fd534a0f6e7ee712a90db403d856adbb11477))
+* upload team and committee images ([210e4cd](https://github.com/Nouw/smoelenboek/commit/210e4cd98a7f0af61695bc4fff598f616d1f8613))
+
 # [1.7.0](https://github.com/Nouw/smoelenboek/compare/v1.6.1...v1.7.0) (2026-12-15)
 
 
