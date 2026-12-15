@@ -15,6 +15,7 @@ import {
 } from '@repo/ui/components/card';
 import { Input } from '@repo/ui/components/input';
 import { Label } from '@repo/ui/components/label';
+import { Volleyball } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SidebarInset, SidebarProvider } from '@repo/ui/components/sidebar';
@@ -105,10 +106,12 @@ function LoginLayout() {
 
   return (
     <main className="bg-background text-foreground flex min-h-svh items-center justify-center px-5 py-10">
-      <Card className="w-full max-w-sm rounded-lg">
-        <CardHeader className="text-center">
+      <Card className="w-full max-w-sm overflow-hidden pt-0 shadow-lg">
+        <CardHeader className="club-banner justify-items-center py-7 text-center">
+          <Volleyball aria-hidden="true" className="mb-1 size-10" />
+          <span className="text-xs font-bold tracking-widest">USV PROTOS</span>
           <CardTitle className="text-2xl">Smoelenboek</CardTitle>
-          <CardDescription>{t('auth.loginSubtitle')}</CardDescription>
+          <CardDescription className="text-white">{t('auth.loginSubtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={onSubmit}>
@@ -163,7 +166,7 @@ function AuthenticatedLayout({
         <SiteHeader />
         <div className="flex flex-1">
           <AppSidebar />
-          <SidebarInset>
+          <SidebarInset className="min-w-0">
             <section className="flex flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
               {children}
             </section>

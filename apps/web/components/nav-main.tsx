@@ -43,7 +43,7 @@ export function NavMain({
         {items.map((item) => (
           <Collapsible key={item.title} asChild defaultOpen={item.isActive}>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild tooltip={item.title}>
+              <SidebarMenuButton asChild isActive={item.isActive} tooltip={item.title} className="h-10 gap-3 px-3">
                 <a href={item.url}>
                   <item.icon />
                   <span>{item.title}</span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { Volleyball } from 'lucide-react';
 import { useI18n, type TranslationKey } from '@/lib/i18n';
 import {
   dataNavigationItems,
@@ -18,7 +19,10 @@ const homeCopy = {
     label: 'nav.committees',
     description: 'home.committeesDescription',
   },
-  birthdays: { label: 'nav.birthdays', description: 'home.birthdaysDescription' },
+  birthdays: {
+    label: 'nav.birthdays',
+    description: 'home.birthdaysDescription',
+  },
   tenure: { label: 'nav.tenure', description: 'home.tenureDescription' },
   documents: {
     label: 'nav.documents',
@@ -46,11 +50,17 @@ export function HomeContent() {
 
   return (
     <>
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-normal">
+      <div className="club-banner rounded-xl p-5 sm:p-8 sm:pr-44">
+        <Volleyball
+          aria-hidden="true"
+          strokeWidth={1.2}
+          className="absolute -top-3 -right-3 -z-10 size-24 rotate-12 opacity-20 sm:top-1/2 sm:right-4 sm:size-40 sm:-translate-y-1/2 sm:opacity-90"
+        />
+        <p className="text-xs font-bold tracking-widest">USV PROTOS</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
           {t('home.title')}
         </h1>
-        <p className="text-muted-foreground text-sm">{t('home.description')}</p>
+        <p className="mt-2 text-sm sm:text-base">{t('home.description')}</p>
       </div>
       <HomeGrid items={homeNavigationItems} />
       <section aria-labelledby="data-heading" className="space-y-4">
@@ -66,7 +76,7 @@ export function HomeContent() {
 function HomeGrid({ items }: { items: readonly HomeNavigationItem[] }) {
   const { t } = useI18n();
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(min(100%,21rem),1fr))]">
       {items.map((item) => {
         const copy = homeCopy[item.key];
         return (

@@ -94,9 +94,11 @@ let sidebarItems;
 Object.assign(mocks, {
   '@/app/home-navigation': navigation,
   './home-navigation': navigation,
-  './home-section-placeholder': {
-    SectionPlaceholder: ({ item, label }) =>
-      createElement('a', { href: item.url }, label),
+  '@repo/ui/components/card': {
+    Card: 'article',
+    CardHeader: 'header',
+    CardTitle: 'h3',
+    CardDescription: 'p',
   },
   'next/navigation': { usePathname: () => pathname },
   '@/hooks/use-current-user': { useCurrentUser: () => ({ isAdmin: false }) },
@@ -114,6 +116,7 @@ Object.assign(mocks, {
   },
 });
 const { AppSidebar } = load('../../components/app-sidebar.tsx');
+mocks['./home-section-placeholder'] = load('../home-section-placeholder.tsx');
 const { HomeContent } = load('../home-content.tsx');
 const routes = ['/data/birthdays', '/data/tenure'];
 for (pathname of ['/', ...routes]) {
@@ -134,3 +137,19 @@ const home = renderToStaticMarkup(createElement(HomeContent));
 assert.match(home, /nav.data<\/h2>.*nav.birthdays.*nav.tenure.*<\/section>/);
 assert.equal(home.match(/href="\/data\//g)?.length, 2);
 console.log('Data group passed on home and both member routes');
+
+const cards = [
+  ...home.matchAll(/<a href="([^"]+)" class="([^"]+)">(.+?)<\/a>/g),
+];
+assert.equal(cards.length, 9);
+assert.equal(new Set(cards.map(([, url]) => url)).size, cards.length);
+for (const [, url, classes, body] of cards) {
+  assert.match(url, /^\//);
+  assert.match(classes, /focus-visible:ring-2/);
+  assert.match(body, /<h3[^>]*>nav\.\w+<\/h3>/);
+  assert.match(body, /<p>home\.\w+Description<\/p>/);
+  assert.doesNotMatch(body, /undefined/);
+}
+console.log(
+  '9/9 home links rendered with labels, descriptions and focus rings.',
+);

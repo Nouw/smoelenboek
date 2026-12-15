@@ -1,6 +1,7 @@
 'use client';
 
-import { SidebarIcon } from 'lucide-react';
+import Link from 'next/link';
+import { SidebarIcon, Volleyball } from 'lucide-react';
 
 import {
   Breadcrumb,
@@ -20,10 +21,11 @@ export function SiteHeader() {
   const { t } = useI18n();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 flex w-full items-center border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="fixed inset-x-0 top-0 z-50 flex w-full items-center border-b bg-card">
       <div className="grid h-(--header-height) w-full grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-2 px-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
           <Button
+            aria-label={t('common.navigation')}
             className="h-8 w-8"
             variant="ghost"
             size="icon"
@@ -35,7 +37,18 @@ export function SiteHeader() {
           <Breadcrumb className="hidden min-w-0 lg:block">
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbPage>{t('common.smoelenboek')}</BreadcrumbPage>
+                <BreadcrumbPage>
+                  <Link
+                    href="/"
+                    className="flex items-center gap-2 font-bold tracking-tight"
+                  >
+                    <Volleyball
+                      aria-hidden="true"
+                      className="text-primary size-6"
+                    />
+                    {t('common.smoelenboek')}
+                  </Link>
+                </BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>

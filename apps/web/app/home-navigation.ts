@@ -15,7 +15,7 @@ export const homeNavigationItems = [
   {
     key: 'documents',
     icon: FileText,
-    url: '#',
+    url: '/documents',
   },
   {
     key: 'protototo',

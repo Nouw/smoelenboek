@@ -96,3 +96,14 @@ event ordering; it is not a browser-engine or physical-device test.
 For iPhone release verification: focus search, type at least two characters, tap
 a result with the keyboard visible, and confirm its profile opens. Also scroll
 the result list without navigating, and check desktop click and ArrowDown/Enter.
+
+## Protos theme
+
+Edit the light and dark shadcn tokens in `app/globals.css`. The shared
+`.club-banner` adds jersey stripes to the login and home screens. Each
+home destination has a typed icon color in `app/home-section-placeholder.tsx`.
+Keep the Tailwind classes literal so the compiler can discover them.
+
+Run `pnpm test` for text contrast (minimum 4.5:1) and `pnpm eval` for
+rendered home links. Check Dutch and English at 375px and desktop widths,
+including the VCP title, keyboard focus, and sidebar selection.
