@@ -1,3 +1,10 @@
+# [1.7.0](https://github.com/Nouw/smoelenboek/compare/v1.6.1...v1.7.0) (2026-12-15)
+
+
+### Features
+
+* add VCP directory and member data ([5306071](https://github.com/Nouw/smoelenboek/commit/53060714491b7257988459eae8f1db2ece857885))
+
 ## [1.6.1](https://github.com/Nouw/smoelenboek/compare/v1.6.0...v1.6.1) (2026-11-18)
 
 
