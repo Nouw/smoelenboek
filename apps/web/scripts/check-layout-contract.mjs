@@ -92,3 +92,19 @@ for (const selector of [':root', '.dark']) {
   }
 }
 console.log('14/14 theme contrast checks passed.');
+
+const switcher = await readFile(
+  new URL('components/theme-switcher.tsx', root),
+  'utf8',
+);
+assert.ok(layout.includes('dangerouslySetInnerHTML={{ __html: themeScript }}'));
+assert.match(header, /<ThemeSwitcher/);
+assert.match(shell, /<ThemeSwitcher/);
+assert.match(switcher, /DropdownMenuRadioGroup/);
+assert.match(switcher, /aria-label=\{t\('theme.label'\)\}/);
+assert.match(globals, /\.dark \{[^}]*color-scheme: dark/);
+assert.doesNotMatch(header, /Volleyball/);
+assert.match(
+  header,
+  /<Link href="\/"[^>]*>\s*\{t\('common.smoelenboek'\)\}\s*<\/Link>/,
+);

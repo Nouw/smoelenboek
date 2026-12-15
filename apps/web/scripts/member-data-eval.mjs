@@ -139,7 +139,9 @@ assert.equal(home.match(/href="\/data\//g)?.length, 2);
 console.log('Data group passed on home and both member routes');
 
 const cards = [
-  ...home.matchAll(/<a href="([^"]+)" class="([^"]+)">(.+?)<\/a>/g),
+  ...home.matchAll(
+    /<a href="([^"]+)" class="([^"]+)" data-destination="\w+">(.+?)<\/a>/g,
+  ),
 ];
 assert.equal(cards.length, 9);
 assert.equal(new Set(cards.map(([, url]) => url)).size, cards.length);
@@ -147,9 +149,12 @@ for (const [, url, classes, body] of cards) {
   assert.match(url, /^\//);
   assert.match(classes, /focus-visible:ring-2/);
   assert.match(body, /<h3[^>]*>nav\.\w+<\/h3>/);
-  assert.match(body, /<p>home\.\w+Description<\/p>/);
+  assert.match(body, /<p[^>]*>home\.\w+Description<\/p>/);
   assert.doesNotMatch(body, /undefined/);
 }
 console.log(
   '9/9 home links rendered with labels, descriptions and focus rings.',
 );
+assert.equal(home.match(/directory-feature/g)?.length, 2);
+assert.match(home, /nav.teams.*nav.committees.*home.club<\/h2>/);
+assert.match(home, /home.contact<\/h2>.*nav.vcp/);

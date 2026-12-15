@@ -1,7 +1,8 @@
 'use client';
 
+import { ThemeSwitcher } from './theme-switcher';
 import Link from 'next/link';
-import { SidebarIcon, Volleyball } from 'lucide-react';
+import { SidebarIcon } from 'lucide-react';
 
 import {
   Breadcrumb,
@@ -22,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 flex w-full items-center border-b bg-card">
-      <div className="grid h-(--header-height) w-full grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-center gap-2 px-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4">
+      <div className="grid h-(--header-height) w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-4">
         <div className="flex min-w-0 items-center gap-2">
           <Button
             aria-label={t('common.navigation')}
@@ -38,14 +39,7 @@ export function SiteHeader() {
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbPage>
-                  <Link
-                    href="/"
-                    className="flex items-center gap-2 font-bold tracking-tight"
-                  >
-                    <Volleyball
-                      aria-hidden="true"
-                      className="text-primary size-6"
-                    />
+                  <Link href="/" className="font-bold tracking-tight">
                     {t('common.smoelenboek')}
                   </Link>
                 </BreadcrumbPage>
@@ -54,12 +48,12 @@ export function SiteHeader() {
           </Breadcrumb>
         </div>
 
-        <div className="flex justify-center px-1">
+        <div className="flex min-w-0 justify-center px-1">
           <MemberSearch />
         </div>
 
         <div className="flex min-w-0 justify-end gap-1">
-          {/*<LanguageSwitcher />*/}
+          <ThemeSwitcher />
           <NavUser variant="header" />
         </div>
       </div>

@@ -6,61 +6,63 @@
 
 :root {
   --radius: 0.75rem;
-  --background: #f7f7fa;
-  --foreground: #202132;
+  --background: #f6f7fb;
+  --foreground: #192039;
   --card: #ffffff;
-  --card-foreground: #202132;
+  --card-foreground: #192039;
   --popover: #ffffff;
-  --popover-foreground: #202132;
-  --primary: #bd1336;
+  --popover-foreground: #192039;
+  --primary: #c5162b;
   --primary-foreground: #ffffff;
-  --secondary: #f0f0f5;
-  --secondary-foreground: #343548;
-  --muted: #f0f0f5;
-  --muted-foreground: #606074;
-  --accent: #ffebef;
-  --accent-foreground: #99112e;
-  --destructive: #991b1b;
-  --border: #e3e3eb;
-  --input: #ccccd8;
-  --ring: #bd1336;
+  --secondary: #edeff7;
+  --secondary-foreground: #28314b;
+  --muted: #edeff7;
+  --muted-foreground: #58637a;
+  --accent: #ffeaed;
+  --accent-foreground: #991324;
+  --destructive: #b42342;
+  --border: #e0e4ef;
+  --input: #c5cbdc;
+  --ring: #c5162b;
   --sidebar: #ffffff;
-  --sidebar-foreground: #424257;
-  --sidebar-primary: #bd1336;
+  --sidebar-foreground: #46516a;
+  --sidebar-primary: #c5162b;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffebef;
-  --sidebar-accent-foreground: #a50e30;
-  --sidebar-border: #e3e3eb;
-  --sidebar-ring: #bd1336;
+  --sidebar-accent: #ffeaed;
+  --sidebar-accent-foreground: #991324;
+  --sidebar-border: #e0e4ef;
+  --sidebar-ring: #c5162b;
+  color-scheme: light;
 }
 
 .dark {
-  --background: #161621;
-  --foreground: #f7f7fa;
-  --card: #20202e;
-  --card-foreground: #f7f7fa;
-  --popover: #20202e;
-  --popover-foreground: #f7f7fa;
-  --primary: #ff91a4;
-  --primary-foreground: #350410;
-  --secondary: #2d2d40;
-  --secondary-foreground: #fafafa;
-  --muted: #2d2d40;
-  --muted-foreground: #bbbbcf;
-  --accent: #482334;
-  --accent-foreground: #ffbdca;
+  --background: #0c101b;
+  --foreground: #eef2ff;
+  --card: #151b2a;
+  --card-foreground: #eef2ff;
+  --popover: #1c2335;
+  --popover-foreground: #eef2ff;
+  --primary: #ff6972;
+  --primary-foreground: #320810;
+  --secondary: #222b40;
+  --secondary-foreground: #f1f4ff;
+  --muted: #222b40;
+  --muted-foreground: #a3afc7;
+  --accent: #42202c;
+  --accent-foreground: #ffaeb5;
   --destructive: #ff8787;
-  --border: #38384a;
-  --input: #555569;
-  --ring: #ff91a4;
-  --sidebar: #20202e;
-  --sidebar-foreground: #e5e5ee;
-  --sidebar-primary: #ff91a4;
-  --sidebar-primary-foreground: #350410;
-  --sidebar-accent: #482334;
-  --sidebar-accent-foreground: #ffbdca;
-  --sidebar-border: #38384a;
-  --sidebar-ring: #ff91a4;
+  --border: #2a3247;
+  --input: #424e69;
+  --ring: #ff6972;
+  --sidebar: #111624;
+  --sidebar-foreground: #c2cbe1;
+  --sidebar-primary: #ff6972;
+  --sidebar-primary-foreground: #320810;
+  --sidebar-accent: #42202c;
+  --sidebar-accent-foreground: #ffaeb5;
+  --sidebar-border: #2a3247;
+  --sidebar-ring: #ff6972;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -117,28 +119,36 @@ body {
   font-synthesis: none;
 }
 
-/* The same jersey stripes frame the login and member home screens. */
-.club-banner {
-  color: white;
-  background: linear-gradient(118deg, #96102e, #c91439 65%, #e52543);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+/* Decorative court markings stay behind the two main directory links. */
+.directory-feature {
+  background: linear-gradient(115deg, #780f20, #b81125 72%, #d11b2e);
 }
 
-.club-banner::before {
+.directory-feature::before {
   content: '';
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 30%;
-  transform: skewX(-26deg);
-  background: linear-gradient(
-    to right,
-    #fff2 5%,
-    transparent 5% 9%,
-    #fff2 9% 12%,
-    transparent 12% 18%,
-    #fff1 18%
-  );
   z-index: -1;
+  right: -3rem;
+  top: -4rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    transparent 0 11px,
+    #ffffff35 12px 13px
+  );
+  mask-image: linear-gradient(to left, black, transparent);
+}
+
+.directory-feature[data-destination='committees'] {
+  background: linear-gradient(115deg, #103846, #125765 72%, #197983);
+}
+
+.directory-feature[data-destination='committees']::before {
+  border-radius: 0;
+  transform: rotate(30deg);
+  background:
+    repeating-linear-gradient(90deg, #ffffff30 0 2px, transparent 2px 32px),
+    repeating-linear-gradient(#ffffff30 0 2px, transparent 2px 32px);
 }

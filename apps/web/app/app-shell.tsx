@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeSwitcher } from '@/components/theme-switcher';
 import { AppSidebar } from '@/components/app-sidebar';
 import { authClient } from '@/lib/auth-client';
 import { useI18n } from '@/lib/i18n';
@@ -64,6 +65,7 @@ function PublicProtototoLayout({
             {t('common.smoelenboek')} · {t('nav.protototo')}
           </Link>
           <div className="flex items-center gap-1">
+            <ThemeSwitcher />
             <LanguageSwitcher />
             <Button asChild size="sm" variant="outline">
               <Link href="/">{t('auth.login')}</Link>
@@ -106,12 +108,14 @@ function LoginLayout() {
 
   return (
     <main className="bg-background text-foreground flex min-h-svh items-center justify-center px-5 py-10">
-      <Card className="w-full max-w-sm overflow-hidden pt-0 shadow-lg">
-        <CardHeader className="club-banner justify-items-center py-7 text-center">
-          <Volleyball aria-hidden="true" className="mb-1 size-10" />
-          <span className="text-xs font-bold tracking-widest">USV PROTOS</span>
-          <CardTitle className="text-2xl">Smoelenboek</CardTitle>
-          <CardDescription className="text-white">{t('auth.loginSubtitle')}</CardDescription>
+      <div className="absolute right-4 top-4"><ThemeSwitcher /></div>
+      <Card className="w-full max-w-sm rounded-2xl shadow-sm">
+        <CardHeader className="gap-2">
+          <div className="text-primary mb-3 flex items-center gap-2 text-sm font-bold">
+            <Volleyball aria-hidden="true" className="size-6" /> USV Protos
+          </div>
+          <CardTitle className="text-3xl tracking-tight">Smoelenboek</CardTitle>
+          <CardDescription>{t('auth.loginSubtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={onSubmit}>

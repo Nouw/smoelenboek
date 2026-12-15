@@ -99,11 +99,14 @@ the result list without navigating, and check desktop click and ArrowDown/Enter.
 
 ## Protos theme
 
-Edit the light and dark shadcn tokens in `app/globals.css`. The shared
-`.club-banner` adds jersey stripes to the login and home screens. Each
-home destination has a typed icon color in `app/home-section-placeholder.tsx`.
-Keep the Tailwind classes literal so the compiler can discover them.
+Use the sun or moon menu in the header or on the login screen. System follows
+the device, including changes while the page is open. Light and Dark override
+it. Preferences use the browser's `protos-theme` key, shared across tabs on
+the same origin. If storage is unavailable, the choice lasts until reload.
 
-Run `pnpm test` for text contrast (minimum 4.5:1) and `pnpm eval` for
-rendered home links. Check Dutch and English at 375px and desktop widths,
-including the VCP title, keyboard focus, and sidebar selection.
+Edit the light and dark shadcn tokens in `app/globals.css`. Jersey red marks
+primary actions, active navigation and Teams. Committees keeps its teal accent.
+The header uses a text-only home link. Other destinations inherit the card palette.
+Run `pnpm test` for text contrast (minimum 4.5:1) and `pnpm eval` for theme
+startup, live changes and all nine home links. Check the Dutch VCP label,
+keyboard focus and theme menu at phone and desktop widths.
