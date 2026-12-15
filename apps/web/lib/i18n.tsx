@@ -17,6 +17,34 @@ const localeStorageKey = 'smoelenboek-locale';
 
 const dictionaries = {
   nl: {
+    vcp: {
+      title: 'Vertrouwenscontactpersonen',
+      description: 'Neem contact op met een vertrouwenscontactpersoon (VCP).',
+      add: 'VCP toevoegen',
+      edit: 'Bewerken',
+      delete: 'Verwijderen',
+      deleteTitle: 'VCP verwijderen?',
+      deleteDescription:
+        'Deze contactpersoon wordt uit het overzicht verwijderd:',
+      empty: 'Er zijn nog geen vertrouwenscontactpersonen toegevoegd.',
+      retry: 'Opnieuw proberen',
+      name: 'Naam',
+      phone: 'Telefoonnummer',
+      email: 'E-mailadres',
+      picture: 'Foto (optioneel)',
+      formDescription:
+        'Naam, telefoonnummer en e-mailadres zijn verplicht. Leden kunnen deze gegevens bekijken.',
+      save: 'Opslaan',
+      saveFailed: 'Opslaan mislukt.',
+      contactSaved:
+        'De contactgegevens zijn opgeslagen. Het aanpassen van de foto is mislukt; probeer opnieuw.',
+      imageFailed: 'De foto kon niet worden aangepast.',
+      imageTooLarge: 'Kies een afbeelding van maximaal 5 MB.',
+      imageHelp:
+        'JPG, PNG, WebP of GIF, maximaal 5 MB. De huidige foto blijft behouden als je geen nieuwe kiest.',
+      removePicture: 'Foto verwijderen',
+      pictureWillRemove: 'De foto wordt verwijderd wanneer je opslaat.',
+    },
     common: {
       account: 'Account',
       archived: 'Archief',
@@ -44,7 +72,20 @@ const dictionaries = {
       loggingIn: 'Bezig met inloggen...',
       password: 'Wachtwoord',
     },
+    memberData: {
+      today: 'Vandaag',
+      tomorrow: 'Morgen',
+      since: 'Geregistreerd op',
+      source: 'Op basis van de registratiedatum in het Smoelenboek. Bij geïmporteerde accounts kan het lidmaatschap eerder zijn begonnen.',
+      noBirthdays: 'Geen verjaardagen bekend.',
+      noMembers: 'Geen leden gevonden.',
+      error: 'Laden mislukt.',
+      retry: 'Opnieuw proberen',
+    },
     home: {
+      birthdaysDescription: 'Bekijk wie er binnenkort jarig is.',
+      tenureDescription: 'Bekijk wie het langst lid is van Protos.',
+      vcpDescription: 'Contactgegevens van vertrouwenscontactpersonen (VCP).',
       title: 'Teams',
       description: 'Overzicht van leden, teams, commissies en documenten.',
       teamsDescription: 'Teamlidmaatschappen, rollen en contactgegevens.',
@@ -62,6 +103,10 @@ const dictionaries = {
       switchToEnglish: 'Schakel naar Engels',
     },
     nav: {
+      data: 'Data',
+      birthdays: 'Verjaardagen',
+      tenure: 'Lidmaatschapsduur',
+      vcp: 'Vertrouwenscontactpersonen',
       teams: 'Teams',
       men: 'Heren',
       women: 'Dames',
@@ -606,6 +651,33 @@ const dictionaries = {
     },
   },
   en: {
+    vcp: {
+      title: 'Confidential contact persons',
+      description: 'Contact a confidential contact person (VCP).',
+      add: 'Add VCP',
+      edit: 'Edit',
+      delete: 'Delete',
+      deleteTitle: 'Delete VCP?',
+      deleteDescription: 'This contact will be removed from the directory:',
+      empty: 'No confidential contact persons have been added yet.',
+      retry: 'Try again',
+      name: 'Name',
+      phone: 'Phone number',
+      email: 'Email address',
+      picture: 'Picture (optional)',
+      formDescription:
+        'Name, phone number, and email address are required. Members can view these details.',
+      save: 'Save',
+      saveFailed: 'Failed to save.',
+      contactSaved:
+        'Contact details were saved. The picture change failed; please try again.',
+      imageFailed: 'Failed to change the picture.',
+      imageTooLarge: 'Choose an image no larger than 5 MB.',
+      imageHelp:
+        'JPG, PNG, WebP, or GIF, up to 5 MB. The current picture is kept unless you choose a new one.',
+      removePicture: 'Remove picture',
+      pictureWillRemove: 'The picture will be removed when you save.',
+    },
     common: {
       account: 'Account',
       archived: 'Archived',
@@ -633,7 +705,20 @@ const dictionaries = {
       loggingIn: 'Logging in...',
       password: 'Password',
     },
+    memberData: {
+      today: 'Today',
+      tomorrow: 'Tomorrow',
+      since: 'Registered on',
+      source: 'Based on Smoelenboek registration dates. Imported accounts may have joined Protos earlier.',
+      noBirthdays: 'No birthdays recorded.',
+      noMembers: 'No members found.',
+      error: 'Could not load members.',
+      retry: 'Try again',
+    },
     home: {
+      birthdaysDescription: 'See whose birthday is coming up.',
+      tenureDescription: 'See who has been at Protos the longest.',
+      vcpDescription: 'Contact details for confidential contact persons (VCP).',
       title: 'Teams',
       description: 'Overview of members, teams, committees, and documents.',
       teamsDescription: 'Team memberships, roles, and contact details.',
@@ -651,6 +736,10 @@ const dictionaries = {
       switchToEnglish: 'Switch to English',
     },
     nav: {
+      data: 'Data',
+      birthdays: 'Birthdays',
+      tenure: 'Membership duration',
+      vcp: 'Confidential contacts',
       teams: 'Teams',
       men: 'Men',
       women: 'Women',
@@ -1061,7 +1150,8 @@ const dictionaries = {
           'Predict four sets and a fifth set when the score is 2-2.',
       },
       payment: 'Payment',
-      paymentDescription: 'You can open the Tikkie, then confirm that you paid.',
+      paymentDescription:
+        'You can open the Tikkie, then confirm that you paid.',
       openTikkie: 'Open Tikkie',
       paidConfirmation: 'I paid the Tikkie.',
       completePredictions: 'Complete a valid prediction for every match.',

@@ -23,6 +23,7 @@ import { TeamsModule } from './teams/teams.module';
 import { TrpcModule } from './trpc/trpc.module';
 import { UsersModule } from './users/users.module';
 import { DataModule } from './data/data.module';
+import { VcpModule } from './vcp/vcp.module';
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { DataModule } from './data/data.module';
     UsersModule,
     TrpcModule,
     DataModule,
+    VcpModule,
   ],
 })
 export class AppModule {}

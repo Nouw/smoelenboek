@@ -21,6 +21,7 @@ import { TeamEntity } from '../teams/entities/team.entity';
 import { SponsorhengelEntity } from '../sponsorhengel/entities/sponsorhengel.entity';
 import { UserEntity } from '../users/entities/user.entity';
 import { UserInformationEntity } from '../users/entities/user-information.entity';
+import { VcpEntity } from '../vcp/vcp.entity';
 
 export function getDatabaseUrl(env: NodeJS.ProcessEnv = process.env): string {
   const databaseUrl = env.DATABASE_URL;
@@ -39,6 +40,7 @@ export function createDataSourceOptions(
     type: 'postgres',
     url: getDatabaseUrl(env),
     entities: [
+      VcpEntity,
       CommitteeEntity,
       CommitteeMembershipEntity,
       StoredEventEntity,

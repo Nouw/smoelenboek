@@ -1,48 +1,41 @@
-import { QueryBus } from '@nestjs/cqrs';
-import { protectedProcedure, router } from '../../trpc/init';
+import type { QueryBus } from '@nestjs/cqrs';
 import { z } from 'zod';
+
+import { protectedProcedure, router } from '../../trpc/init';
+import { userBirthdayOutputSchema } from '../dto/users-birthdays-output';
+import { userJoinedOutputSchema } from '../dto/users-joined-output';
 import { UsersBirthdaysQuery } from '../queries/users-birthdays.query';
 import { UsersJoinedQuery } from '../queries/users-joined.query';
 
 export type DataRouterDependencies = {
-  queryBus: QueryBus
-}
+  queryBus: QueryBus;
+};
 
-const userBirthdayOutputSchema = z.object({
-  id: z.uuid(),
-  name: z.string(),
-  birthDate: z.iso.datetime()
-})
-
-const userJoinedOutputSchema = z.object({
-  id: z.uuid(),
-  name: z.string(),
-  joined: z.iso.datetime(),
-})
-
-export function createDataRouter(dependencies: DataRouterDependencies) {
+export function createDataRouter({ queryBus }: DataRouterDependencies) {
   return router({
-     birthdays: protectedProcedure
-       .meta({
-        name: 'Get Birthdays',
-         docs: {
-          description: 'Retrieve birthdays of users',
-           tags: ['Data'],
-           auth: true
-         }
+    birthdays: protectedProcedure
+      .meta({
+        name: 'Member birthdays',
+        docs: {
+          description:
+            'List active members with a known birthday by month and day.',
+          tags: ['Data'],
+          auth: true,
+        },
       })
-       .output(z.array(userBirthdayOutputSchema))
-       .query(() => dependencies.queryBus.execute(new UsersBirthdaysQuery())),
+      .output(z.array(userBirthdayOutputSchema))
+      .query(() => queryBus.execute(new UsersBirthdaysQuery())),
     joined: protectedProcedure
       .meta({
-        name: 'Get Joined',
+        name: 'Membership duration',
         docs: {
-          description: 'Sort all the members based on joined date',
-          tags: ['Date'],
-          auth: true
-        }
+          description:
+            'List active members by registration date, earliest first.',
+          tags: ['Data'],
+          auth: true,
+        },
       })
       .output(z.array(userJoinedOutputSchema))
-      .query(() => dependencies.queryBus.execute(new UsersJoinedQuery()))
-  })
+      .query(() => queryBus.execute(new UsersJoinedQuery())),
+  });
 }

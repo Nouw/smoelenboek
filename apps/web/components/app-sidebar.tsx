@@ -1,9 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { FileText, Handshake, ShieldCheck, Trophy, UserCog, UsersRound, Vote } from 'lucide-react';
+import { Database, FileText, HeartHandshake, Handshake, ShieldCheck, Trophy, UserCog, UsersRound, Vote } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
+import { dataNavigationItems } from '@/app/home-navigation';
 import { NavMain } from '@/components/nav-main';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { useI18n } from '@/lib/i18n';
@@ -45,7 +46,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     },
     {
       title: t('nav.committees'),
-      url: "/committees",
+      url: '/committees',
       icon: ShieldCheck,
       isActive: pathname.startsWith('/committees'),
       items: isAdmin
@@ -57,6 +58,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             },
           ]
         : undefined,
+    },
+    {
+      title: t('nav.data'),
+      url: dataNavigationItems[0].url,
+      icon: Database,
+      isActive: pathname.startsWith('/data/'),
+      items: dataNavigationItems.map(({ key, url }) => ({
+        title: t(`nav.${key}`),
+        url,
+      })),
     },
     {
       title: t('nav.documents'),
@@ -78,13 +89,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     },
     {
       title: t('nav.protototo'),
-      url: "/protototo",
+      url: '/protototo',
       icon: Trophy,
       isActive: pathname.startsWith('/protototo'),
       items: isAdmin
         ? [
-            { title: t('nav.playProtototo'), url: "/protototo" },
-            { title: t('nav.manageProtototo'), url: "/protototo/admin" },
+            { title: t('nav.playProtototo'), url: '/protototo' },
+            { title: t('nav.manageProtototo'), url: '/protototo/admin' },
           ]
         : undefined,
     },
@@ -94,7 +105,22 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       icon: Handshake,
       isActive: pathname.startsWith('/sponsorhengel'),
     },
-    ...(isAdmin ? [{ title: t('nav.manageUsers'), url: '/users/admin', icon: UserCog, isActive: pathname.startsWith('/users/admin') }] : []),
+    {
+      title: t('nav.vcp'),
+      url: '/vcp',
+      icon: HeartHandshake,
+      isActive: pathname.startsWith('/vcp'),
+    },
+    ...(isAdmin
+      ? [
+          {
+            title: t('nav.manageUsers'),
+            url: '/users/admin',
+            icon: UserCog,
+            isActive: pathname.startsWith('/users/admin'),
+          },
+        ]
+      : []),
   ];
 
   return (

@@ -1,6 +1,12 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from '@jest/globals';
+import {
+  VCP_CREATED_EVENT,
+  VCP_UPDATED_EVENT,
+  VCP_IMAGE_CHANGED_EVENT,
+  VCP_DELETED_EVENT,
+} from '../vcp/vcp.events';
 
 import {
   ASSET_DELETED_EVENT,
@@ -53,6 +59,10 @@ import { StoredEventEntity } from './entities/stored-event.entity';
 import { rehydrate, registeredEventTypes } from './domain-event-registry';
 
 const ALL_KNOWN_EVENT_TYPES = [
+  VCP_CREATED_EVENT,
+  VCP_UPDATED_EVENT,
+  VCP_IMAGE_CHANGED_EVENT,
+  VCP_DELETED_EVENT,
   // Teams
   TEAM_CREATED_EVENT,
   TEAM_UPDATED_EVENT,
@@ -99,7 +109,7 @@ const ALL_KNOWN_EVENT_TYPES = [
 ];
 
 describe('domain-event-registry totality gate', () => {
-  it('covers all 37 known non-legacy event types', () => {
+  it('covers all known non-legacy event types', () => {
     expect(registeredEventTypes()).toHaveLength(ALL_KNOWN_EVENT_TYPES.length);
   });
 

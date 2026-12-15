@@ -1,4 +1,5 @@
 import { DomainEventBase } from './domain-event';
+import { VCP_CREATED_EVENT, VCP_UPDATED_EVENT, VCP_IMAGE_CHANGED_EVENT, VCP_DELETED_EVENT, VcpCreatedEvent, VcpUpdatedEvent, VcpImageChangedEvent, VcpDeletedEvent } from '../vcp/vcp.events';
 import { StoredEventEntity } from './entities/stored-event.entity';
 
 // Phase 1: teams
@@ -115,6 +116,10 @@ type DomainEventClass = new (payload: any, metadata: any) => DomainEventBase;
 // Maps eventType string to class. Grows as modules are converted (Phases 1-3).
 // The registry totality gate test (Phase 4) enforces that every non-legacy event type is covered.
 const EVENT_CLASS_MAP = new Map<string, DomainEventClass>([
+  [VCP_CREATED_EVENT, VcpCreatedEvent],
+  [VCP_UPDATED_EVENT, VcpUpdatedEvent],
+  [VCP_IMAGE_CHANGED_EVENT, VcpImageChangedEvent],
+  [VCP_DELETED_EVENT, VcpDeletedEvent],
   [TEAM_CREATED_EVENT, TeamCreatedEvent],
   [TEAM_UPDATED_EVENT, TeamUpdatedEvent],
   [TEAM_ARCHIVED_EVENT, TeamArchivedEvent],

@@ -10,6 +10,7 @@ import { createTeamRouter } from './teams/trpc/team.router';
 import { router } from './trpc/init';
 import { createUserRouter } from './users/trpc/user.router';
 import { createDataRouter } from './data/trpc/data.router';
+import { createVcpRouter } from './vcp/vcp.router';
 
 export type RouterDependencies = {
   commandBus: CommandBus;
@@ -18,6 +19,7 @@ export type RouterDependencies = {
 
 export function createAppRouter(dependencies: RouterDependencies) {
   return router({
+    vcp: createVcpRouter(dependencies),
     committees: createCommitteeRouter(dependencies),
     documents: createDocumentsRouter(dependencies),
     polls: createPollsRouter(dependencies),

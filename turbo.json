@@ -47,7 +47,8 @@
     },
     "lint": {},
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "env": ["TEST_VCP_DATABASE_URL"]
     },
     "test:e2e": {
       "dependsOn": ["^build"]

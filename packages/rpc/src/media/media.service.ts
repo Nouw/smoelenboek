@@ -20,6 +20,7 @@ const imageExtensionsByMimeType = new Map([
 
 const allowedObjectPrefixes = [
   'profile-images/',
+  'vcp-images/',
   'team-images/',
   'photobooks/',
   'documents/',
@@ -144,11 +145,21 @@ export class MediaService {
   private clientPromise: Promise<OciObjectStorageClient> | null = null;
 
   async uploadImage(
-    scope: 'profile-images' | 'team-images',
+    scope: 'team' | 'committee' | 'profile-images' | 'team-images' | 'vcp-images',
     ownerId: string,
     file: ImageUploadFile,
   ): Promise<UploadedObject> {
     this.validateImage(file);
+
+    if (scope === 'vcp-images') {
+      const detected = await this.detectFileType(file.buffer);
+      if (!detected || !imageExtensionsByMimeType.has(detected.mime) || detected.mime !== file.mimetype) {
+        throw new BadRequestException('The file contents must match a supported image type.');
+      }
+      if (file.buffer.length !== file.size || file.buffer.length === 0) {
+        throw new BadRequestException('Image file is invalid.');
+      }
+    }
 
     const extension =
       imageExtensionsByMimeType.get(file.mimetype) ??

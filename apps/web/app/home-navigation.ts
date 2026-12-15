@@ -1,6 +1,7 @@
-import { FileText, Handshake, ShieldCheck, Trophy, UsersRound, Vote } from 'lucide-react';
+import { Cake, CalendarRange, FileText, HeartHandshake, Handshake, ShieldCheck, Trophy, UsersRound, Vote } from 'lucide-react';
 
 export const homeNavigationItems = [
+  { key: 'vcp', icon: HeartHandshake, url: '/vcp' },
   {
     key: 'teams',
     icon: UsersRound,
@@ -33,4 +34,11 @@ export const homeNavigationItems = [
   },
 ] as const;
 
-export type HomeNavigationItem = (typeof homeNavigationItems)[number];
+export const dataNavigationItems = [
+  { key: 'birthdays', icon: Cake, url: '/data/birthdays' },
+  { key: 'tenure', icon: CalendarRange, url: '/data/tenure' },
+] as const;
+
+export type HomeNavigationItem =
+  | (typeof homeNavigationItems)[number]
+  | (typeof dataNavigationItems)[number];
