@@ -12,6 +12,8 @@ export class VcpEntity {
   @Column({ type: 'varchar', length: 100 }) name!: string;
   @Column({ type: 'varchar', length: 40 }) phone!: string;
   @Column({ type: 'varchar', length: 254 }) email!: string;
+  @Column({ type: 'varchar', length: 2000, nullable: true })
+  description!: string | null;
   @Column({ type: 'varchar', nullable: true }) imageUrl!: string | null;
   @CreateDateColumn({ type: 'timestamptz' }) createdAt!: Date;
   @UpdateDateColumn({ type: 'timestamptz' }) updatedAt!: Date;

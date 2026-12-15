@@ -21,6 +21,7 @@ export async function evaluateVcpInteraction() {
     name: 'Ada',
     phone: '+31 6 12345678',
     email: 'ada@example.test',
+    description: 'Hi, I’m Ada.\nYou can call me after practice.',
     imageUrl: null,
   };
   let isAdmin = false;
@@ -159,6 +160,17 @@ export async function evaluateVcpInteraction() {
     find(tree, (node) => node.props.href === 'mailto:ada@example.test'),
   );
   assert.ok(find(tree, (node) => node.props.href === 'tel:+31612345678'));
+  const card = (tree) => find(tree, (node) => node.type === 'article');
+  const description = contact.description;
+  const bio = find(card(tree), (node) => node.props.children === description);
+  assert.match(bio.props.className, /whitespace-pre-wrap/);
+  contact.description = null;
+  assert.equal(
+    find(card(render(exports.VcpContent)), (node) => node.type === 'p'),
+    undefined,
+    'Contacts without a description leave no empty paragraph',
+  );
+  contact.description = description;
   isAdmin = true;
   tree = render(exports.VcpContent);
   button(tree, 'vcp.add').props.onClick();
@@ -176,6 +188,14 @@ export async function evaluateVcpInteraction() {
   };
   const renderEditor = () => render(editorNode.type, editorProps);
   let editor = renderEditor();
+  const textarea = (editor) =>
+    find(
+      editor,
+      (node) => node.type === 'textarea' && node.props.name === 'description',
+    );
+  assert.equal(textarea(editor).props.defaultValue, '');
+  assert.equal(textarea(editor).props.maxLength, 2000);
+  assert.ok(!textarea(editor).props.required);
   find(editor, (node) => node.props.type === 'file').props.onChange({
     target: {
       files: [{ name: 'picture.png', size: 100 }],
@@ -188,6 +208,7 @@ export async function evaluateVcpInteraction() {
     currentTarget: {
       values: {
         name: 'Ada',
+        description: `  ${description}  `,
         phone: '+31 6 12345678',
         email: 'ada@example.test',
       },
@@ -195,6 +216,10 @@ export async function evaluateVcpInteraction() {
   };
   await find(editor, (node) => node.type === 'form').props.onSubmit(event);
   assert.equal(calls.filter(([kind]) => kind === 'create').length, 1);
+  assert.equal(
+    calls.find(([kind]) => kind === 'create')[1].description,
+    description,
+  );
   assert.equal(closed, false, 'Upload failure leaves the editor open');
   editor = renderEditor();
   const error = find(editor, (node) => node.props.role === 'alert');
@@ -214,6 +239,21 @@ export async function evaluateVcpInteraction() {
   assert.equal(closed, true, 'Successful retry closes the editor');
   assert.equal(calls.filter(([kind]) => kind === 'fetch').length, 2);
 
+  tree = render(exports.VcpContent);
+  button(tree, 'vcp.edit').props.onClick();
+  const editing = find(
+    render(exports.VcpContent),
+    (node) => node.type === editorNode.type,
+  );
+  states.delete(editorNode.type);
+  editor = render(editing.type, editing.props);
+  assert.equal(textarea(editor).props.defaultValue, description);
+  event.currentTarget.values.description = '  \n  ';
+  await find(editor, (node) => node.type === 'form').props.onSubmit(event);
+  const updates = calls.filter(([kind]) => kind === 'update');
+  assert.equal(updates.length, 2);
+  assert.equal(updates[0][1].description, description);
+  assert.equal(updates[1][1].description, null);
   tree = render(exports.VcpContent);
   button(tree, 'vcp.delete').props.onClick();
   tree = render(exports.VcpContent);
@@ -240,6 +280,8 @@ export async function evaluateVcpInteraction() {
 
   return [
     ['Member view exposes contacts without admin actions', true],
+    ['Members see multiline descriptions only when provided', true],
+    ['Admins can create, reopen and clear a description', true],
     ['Upload retry updates the saved contact without duplication', true],
     ['Failed delete retains confirmation and reports the error', true],
   ];

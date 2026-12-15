@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
+const descriptionSchema = z.string().trim().max(2000).nullable();
+
 export const vcpDetailsSchema = z.object({
+  description: descriptionSchema.transform((value) => value || null).optional(),
   name: z.string().trim().min(1).max(100),
   phone: z
     .string()
@@ -18,6 +21,7 @@ export const vcpDetailsSchema = z.object({
 export type VcpDetails = z.infer<typeof vcpDetailsSchema>;
 
 export const vcpOutputSchema = vcpDetailsSchema.extend({
+  description: descriptionSchema,
   id: z.uuid(),
   imageUrl: z.string().nullable(),
   createdAt: z.iso.datetime(),

@@ -52,7 +52,9 @@ const criteria = [
   ],
   [
     'Directory supports Dutch and English',
-    (translations.match(/^    vcp: \{/gm) ?? []).length === 2,
+    (translations.match(/^ {4}vcp: \{/gm) ?? []).length === 2 &&
+      translations.includes("contactDescription: 'Beschrijving (optioneel)'") &&
+      translations.includes("contactDescription: 'Description (optional)'"),
   ],
 ];
 

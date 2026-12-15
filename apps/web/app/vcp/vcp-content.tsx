@@ -31,6 +31,7 @@ type Vcp = {
   name: string;
   phone: string;
   email: string;
+  description: string | null;
   imageUrl: string | null;
 };
 
@@ -122,6 +123,11 @@ export function VcpContent() {
                   <Mail className="size-4 shrink-0" aria-hidden="true" />
                   {vcp.email}
                 </a>
+                {vcp.description ? (
+                  <p className="whitespace-pre-wrap text-sm [overflow-wrap:anywhere]">
+                    {vcp.description}
+                  </p>
+                ) : null}
                 {isAdmin ? (
                   <div className="flex flex-wrap gap-2 pt-2">
                     <Button
@@ -224,6 +230,7 @@ function VcpEditor({
       name: String(data.get('name') ?? '').trim(),
       phone: String(data.get('phone') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
+      description: String(data.get('description') ?? '').trim() || null,
     };
     setBusy(true);
     setError(null);
@@ -270,7 +277,7 @@ function VcpEditor({
         if (!open && !busy) onClose();
       }}
     >
-      <DialogContent>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto">
         <form className="space-y-5" onSubmit={submit}>
           <DialogHeader>
             <DialogTitle>
@@ -309,6 +316,18 @@ function VcpEditor({
                 defaultValue={contact?.email}
                 required
                 maxLength={254}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="vcp-description">
+                {t('vcp.contactDescription')}
+              </Label>
+              <textarea
+                id="vcp-description"
+                name="description"
+                defaultValue={contact?.description ?? ''}
+                maxLength={2000}
+                className="min-h-24 w-full resize-y rounded-md border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
             <div className="space-y-2">

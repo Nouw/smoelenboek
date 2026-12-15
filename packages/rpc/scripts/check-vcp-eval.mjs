@@ -18,6 +18,7 @@ const details = {
 const record = {
   id,
   ...details,
+  description: 'Welkom!\nBel gerust.',
   imageUrl: null,
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
@@ -47,7 +48,7 @@ for (const role of [null, 'user', 'coach', 'admin']) {
   scenarios++;
   for (const change of [
     () => caller.create(details),
-    () => caller.update({ id, ...details }),
+    () => caller.update({ id, ...details, description: null }),
     () => caller.delete({ id }),
   ]) {
     if (role === 'admin') await change();
@@ -60,11 +61,26 @@ for (const role of [null, 'user', 'coach', 'admin']) {
   assert.equal(commands, role === 'admin' ? 3 : 0);
 }
 const { vcpDetailsSchema } = require('../src/vcp/vcp.schema.ts');
+for (const [description, expected] of [
+  [undefined, undefined],
+  [null, null],
+  ['  \n ', null],
+  ['  Eén\nTwee  ', 'Eén\nTwee'],
+  ['a'.repeat(2000), 'a'.repeat(2000)],
+]) {
+  assert.equal(
+    vcpDetailsSchema.parse({ ...details, description }).description,
+    expected,
+  );
+  scenarios++;
+}
 for (const phone of ['0612345678', '+31 6 1234 5678', '(020) 123-4567']) {
   assert.equal(vcpDetailsSchema.safeParse({ ...details, phone }).success, true);
   scenarios++;
 }
 for (const invalid of [
+  { description: 'a'.repeat(2001) },
+  { description: 123 },
   { name: '' },
   { name: 'x'.repeat(101) },
   { phone: '----' },

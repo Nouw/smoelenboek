@@ -25,6 +25,7 @@ export function toVcpOutput(entity: VcpEntity) {
     name: entity.name,
     phone: entity.phone,
     email: entity.email,
+    description: entity.description,
     imageUrl: entity.imageUrl,
     createdAt: entity.createdAt.toISOString(),
     updatedAt: entity.updatedAt.toISOString(),

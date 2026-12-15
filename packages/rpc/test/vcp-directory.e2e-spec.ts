@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from '@jest/globals';
 import { randomUUID } from 'node:crypto';
 import { DataSource } from 'typeorm';
 import { CreateVcpDirectory1770000000000 } from '../src/database/migrations/1770000000000-CreateVcpDirectory';
+import { AddVcpDescription1770100000000 } from '../src/database/migrations/1770100000000-AddVcpDescription';
 import { VcpEntity } from '../src/vcp/vcp.entity';
 
 const databaseUrl = process.env.TEST_VCP_DATABASE_URL;
@@ -23,7 +24,10 @@ suite('VCP directory PostgreSQL migration and persistence', () => {
       type: 'postgres',
       url: databaseUrl,
       entities: [VcpEntity],
-      migrations: [CreateVcpDirectory1770000000000],
+      migrations: [
+        CreateVcpDirectory1770000000000,
+        AddVcpDescription1770100000000,
+      ],
       synchronize: false,
     });
     await dataSource.initialize();
@@ -46,6 +50,7 @@ suite('VCP directory PostgreSQL migration and persistence', () => {
     expect(await repository.findOneByOrFail({ id })).toMatchObject({
       name: 'Example VCP',
       imageUrl: null,
+      description: null,
       createdAt: expect.any(Date),
       updatedAt: expect.any(Date),
     });
@@ -53,13 +58,17 @@ suite('VCP directory PostgreSQL migration and persistence', () => {
       { id },
       {
         name: 'Updated VCP',
+        description: 'Eén\nTwee',
         imageUrl: 'http://localhost/media/objects/vcp-images/example.png',
       },
     );
     expect(await repository.findOneByOrFail({ id })).toMatchObject({
       name: 'Updated VCP',
+      description: 'Eén\nTwee',
       imageUrl: expect.stringContaining('vcp-images/'),
     });
+    await repository.update({ id }, { description: null });
+    expect((await repository.findOneByOrFail({ id })).description).toBeNull();
     await repository.delete({ id });
     expect(await repository.count()).toBe(0);
   });
@@ -78,7 +87,24 @@ suite('VCP directory PostgreSQL migration and persistence', () => {
     }
   });
 
-  it('reverts only its own migration and can apply it again', async () => {
+  it('can upgrade existing contacts and roll back just the description', async () => {
+    await dataSource.undoLastMigration();
+    const id = randomUUID();
+    await dataSource.query(
+      'INSERT INTO vcp_contacts (id, name, phone, email) VALUES ($1, $2, $3, $4)',
+      [id, 'Existing', '0612345678', 'existing@example.org'],
+    );
+    await dataSource.runMigrations();
+    const repository = dataSource.getRepository(VcpEntity);
+    expect(await repository.findOneByOrFail({ id })).toMatchObject({
+      name: 'Existing',
+      description: null,
+    });
+    await repository.delete({ id });
+  });
+
+  it('reverts the directory and can apply it again', async () => {
+    await dataSource.undoLastMigration();
     await dataSource.undoLastMigration();
     expect(
       await dataSource.query(

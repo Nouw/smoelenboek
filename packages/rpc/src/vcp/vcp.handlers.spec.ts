@@ -41,6 +41,7 @@ function setup() {
       rows.set(payload.id, {
         createdAt: new Date(),
         updatedAt: new Date(),
+        description: null,
         imageUrl: null,
         ...rows.get(payload.id),
         ...payload,
@@ -100,6 +101,29 @@ function setup() {
 }
 
 describe('VCP command and projection lifecycle', () => {
+  it('keeps multiline descriptions across older updates and lets admins clear them', async () => {
+    const app = setup();
+    const description = 'Bel gerust.\nOok in het weekend.';
+    const { id } = await app.create.execute(
+      new CreateVcpCommand(
+        { ...details, description: '  ' + description },
+        actor,
+      ),
+    );
+    const update = (patch: { description?: string | null }) =>
+      app.update.execute(
+        new UpdateVcpCommand(id, { ...details, ...patch }, actor),
+      );
+
+    expect((await update({})).description).toBe(description);
+    await update({ description: 'Nieuwe tekst' });
+    expect(await app.list.execute()).toMatchObject([
+      { description: 'Nieuwe tekst' },
+    ]);
+    expect((await update({ description: '  ' })).description).toBeNull();
+    expect((await update({ description: null })).description).toBeNull();
+  });
+
   it('creates, lists, changes contact details and deletes through stored events', async () => {
     const app = setup();
     const contact = await app.create.execute(

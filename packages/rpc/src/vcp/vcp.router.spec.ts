@@ -11,6 +11,7 @@ const details = {
 const contact = {
   id,
   ...details,
+  description: null,
   imageUrl: null,
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
@@ -96,6 +97,7 @@ describe('VCP permission and input contract', () => {
   });
 
   it.each([
+    { description: 'x'.repeat(2001) },
     { name: ' ' },
     { name: 'x'.repeat(101) },
     { phone: '123' },

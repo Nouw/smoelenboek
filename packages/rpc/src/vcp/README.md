@@ -5,6 +5,11 @@
 trims names, phone numbers, and email addresses. Contacts are independent of
 member accounts; a VCP does not need a login.
 
+The optional `description` accepts up to 2,000 characters of plain text.
+Blank input and explicit `null` clear the description. Omitting it on update
+preserves the current value for older clients and replayed events. The list
+returns a string or `null` for every contact.
+
 The tRPC router dispatches CQRS commands and queries. Commands append durable
 events with the session actor ID. `VcpProjector` updates `vcp_contacts`, and the
 event registry supports delayed dispatch and replay. Details and picture events
@@ -37,5 +42,5 @@ failure occurs; a failure before event commit can leave an unused object.
   This applies the migration, checks actual persistence and constraints, reverts
   it, and applies it again. It leaves an empty migrated table for reuse.
 
-Apply migration `1770000000000-CreateVcpDirectory.ts` before starting the updated
+Apply migrations through `1770100000000-AddVcpDescription.ts` before starting the updated
 RPC service. The web app also needs its updated build or development server.

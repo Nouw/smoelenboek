@@ -1,6 +1,6 @@
 # VCP directory
 
-The `/vcp` page lists the association's vertrouwenscontactpersonen. Each contact has a name, phone number, email address, and an optional picture. A picture is optional so an administrator can save contact details before uploading a photo.
+The `/vcp` page lists the association's vertrouwenscontactpersonen. Each contact has a name, phone number, email address, an optional picture, and an optional description. Admins can add or edit up to 2,000 characters per contact. Members see the plain text below the email address with line breaks preserved. Clear the field and save to remove the description.
 
 | Action                             | Signed out | Member  | Admin   |
 | ---------------------------------- | ---------- | ------- | ------- |
@@ -14,7 +14,7 @@ The page appears in the sidebar and home navigation. The existing application sh
 
 1. `apps/web/app/vcp/page.tsx` renders `vcp-content.tsx`. The client loads the directory through `trpc.vcp.list` and renders contact cards with phone and email links.
 2. `packages/rpc/src/vcp/vcp.router.ts` applies the existing `protectedProcedure` to reads and `adminProcedure` to create, update, and delete. The input schema validates contact fields before dispatching application work.
-3. VCP application handlers publish changes through the existing event store. `vcp.projector.ts` applies them to the TypeORM contact table, and `vcp.repository.ts` reads the resulting directory. Run `1770000000000-CreateVcpDirectory.ts` through the migration command before the service starts using the new table.
+3. VCP application handlers publish changes through the existing event store. `vcp.projector.ts` applies them to the TypeORM contact table, and `vcp.repository.ts` reads the resulting directory. Run migrations through `1770100000000-AddVcpDescription.ts` before starting the updated service. Existing contacts start with no description.
 4. Picture upload uses `POST /media/vcp/:id/image`, multipart field `file`, with session credentials. The server independently checks admin access, validates the image using the existing media service, stores it in private object storage, and updates the contact. `DELETE` on the same route removes the picture.
 5. Saving a contact and uploading its picture are separate requests. If upload fails after saving, retry the picture on the saved contact rather than creating a second contact. The UI refreshes the directory after successful changes.
 

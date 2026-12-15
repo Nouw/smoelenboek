@@ -31,6 +31,7 @@ const dictionaries = {
       name: 'Naam',
       phone: 'Telefoonnummer',
       email: 'E-mailadres',
+      contactDescription: 'Beschrijving (optioneel)',
       picture: 'Foto (optioneel)',
       formDescription:
         'Naam, telefoonnummer en e-mailadres zijn verplicht. Leden kunnen deze gegevens bekijken.',
@@ -664,6 +665,7 @@ const dictionaries = {
       name: 'Name',
       phone: 'Phone number',
       email: 'Email address',
+      contactDescription: 'Description (optional)',
       picture: 'Picture (optional)',
       formDescription:
         'Name, phone number, and email address are required. Members can view these details.',
