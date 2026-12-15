@@ -144,7 +144,7 @@ export class MediaService {
   private clientPromise: Promise<OciObjectStorageClient> | null = null;
 
   async uploadImage(
-    scope: 'profile-images' | 'team-images',
+    scope: 'team' | 'committee' | 'profile-images' | 'team-images',
     ownerId: string,
     file: ImageUploadFile,
   ): Promise<UploadedObject> {

@@ -45,6 +45,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 
+import { useCatalogImageSave } from '@/components/catalog-image-field';
 import { trpc } from '@/app/trpc';
 import { TeamFields, CenteredState, ErrorMessage } from '../team-admin-content';
 import { useCurrentUser } from '@/hooks/use-current-user';
@@ -125,9 +126,10 @@ export function TeamAdminDetail({
     };
   }
 
-  const updateTeam = trpc.teams.update.useMutation(
-    mutationOptions(t('teams.admin.updated')),
-  );
+  const updateOptions = mutationOptions(t('teams.admin.updated'));
+  const updateTeam = trpc.teams.update.useMutation(updateOptions);
+  const saveImage = useCatalogImageSave('team', updateOptions);
+  const saving = updateTeam.isPending || saveImage.isPending;
   const archiveTeam = trpc.teams.archive.useMutation(
     mutationOptions(t('teams.admin.archived')),
   );
@@ -191,6 +193,12 @@ export function TeamAdminDetail({
       return;
     }
 
+    const file = data.get('file');
+    if (file instanceof File && file.size) {
+      data.set('id', team.id);
+      saveImage.mutate(data);
+      return;
+    }
     updateTeam.mutate({
       id: team.id,
       name,
@@ -322,12 +330,12 @@ export function TeamAdminDetail({
               <Button
                 type="submit"
                 className="w-full"
-                disabled={updateTeam.isPending}
+                disabled={saving}
               >
-                {updateTeam.isPending ? (
+                {saving ? (
                   <Loader2 className="animate-spin" />
                 ) : null}
-                {updateTeam.isPending
+                {saving
                   ? t('teams.admin.saving')
                   : t('teams.admin.save')}
               </Button>

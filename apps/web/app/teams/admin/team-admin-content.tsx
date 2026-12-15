@@ -27,6 +27,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
+import { CatalogImageField, useCatalogImageSave } from '@/components/catalog-image-field';
 import { trpc } from '@/app/trpc';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { useI18n } from '@/lib/i18n';
@@ -43,17 +44,20 @@ export function TeamAdminContent() {
   const utils = trpc.useUtils();
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const createTeam = trpc.teams.create.useMutation({
-    async onSuccess(team) {
+  const createOptions = {
+    async onSuccess(team: { id: string }) {
       setError(null);
       setCreateOpen(false);
       await utils.teams.list.invalidate();
       router.push(`/teams/admin/${team.id}`);
     },
-    onError(mutationError) {
+    onError(mutationError: { message: string }) {
       setError(mutationError.message);
     },
-  });
+  };
+  const createTeam = trpc.teams.create.useMutation(createOptions);
+  const saveImage = useCatalogImageSave('team', createOptions);
+  const saving = createTeam.isPending || saveImage.isPending;
 
   if (currentUser.isLoading) {
     return <CenteredState icon={Loader2} spin text={t('common.loading')} />;
@@ -87,6 +91,11 @@ export function TeamAdminContent() {
       return;
     }
 
+    const file = data.get('file');
+    if (file instanceof File && file.size) {
+      saveImage.mutate(data);
+      return;
+    }
     createTeam.mutate({
       name,
       category,
@@ -112,7 +121,7 @@ export function TeamAdminContent() {
               {t('teams.admin.newTeam')}
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-h-[90dvh] overflow-y-auto">
             <form className="space-y-5" onSubmit={submitCreate}>
               <DialogHeader>
                 <DialogTitle>{t('teams.admin.createTeam')}</DialogTitle>
@@ -134,13 +143,13 @@ export function TeamAdminContent() {
                 >
                   {t('common.cancel')}
                 </Button>
-                <Button type="submit" disabled={createTeam.isPending}>
-                  {createTeam.isPending ? (
+                <Button type="submit" disabled={saving}>
+                  {saving ? (
                     <Loader2 className="animate-spin" />
                   ) : (
                     <Plus />
                   )}
-                  {createTeam.isPending
+                  {saving
                     ? t('teams.admin.creating')
                     : t('teams.admin.createTeam')}
                 </Button>
@@ -204,17 +213,7 @@ function TeamFields({
           <option value="women">{t('teams.admin.women')}</option>
         </select>
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="team-image-url">
-          {t('teams.admin.imageUrl')} ({t('teams.admin.optional')})
-        </Label>
-        <Input
-          id="team-image-url"
-          name="imageUrl"
-          type="url"
-          defaultValue={defaults?.imageUrl ?? ''}
-        />
-      </div>
+      <CatalogImageField kind="team" initialUrl={defaults?.imageUrl} />
     </div>
   );
 }

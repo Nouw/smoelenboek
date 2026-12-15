@@ -26,6 +26,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 
+import { CatalogImageField, useCatalogImageSave } from '@/components/catalog-image-field';
 import { trpc } from '@/app/trpc';
 import { useCurrentUser } from '@/hooks/use-current-user';
 import { useI18n } from '@/lib/i18n';
@@ -41,17 +42,20 @@ export function CommitteeAdminContent() {
   const utils = trpc.useUtils();
   const [createOpen, setCreateOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const createCommittee = trpc.committees.create.useMutation({
-    async onSuccess(committee) {
+  const createOptions = {
+    async onSuccess(committee: { id: string }) {
       setError(null);
       setCreateOpen(false);
       await utils.committees.list.invalidate();
       router.push(`/committees/admin/${committee.id}`);
     },
-    onError(mutationError) {
+    onError(mutationError: { message: string }) {
       setError(mutationError.message);
     },
-  });
+  };
+  const createCommittee = trpc.committees.create.useMutation(createOptions);
+  const saveImage = useCatalogImageSave('committee', createOptions);
+  const saving = createCommittee.isPending || saveImage.isPending;
 
   if (currentUser.isLoading) {
     return <CenteredState icon={Loader2} spin text={t('common.loading')} />;
@@ -80,6 +84,11 @@ export function CommitteeAdminContent() {
     const name = String(data.get('name') ?? '').trim();
     const imageUrl = String(data.get('imageUrl') ?? '').trim();
     if (!name) return;
+    const file = data.get('file');
+    if (file instanceof File && file.size) {
+      saveImage.mutate(data);
+      return;
+    }
     createCommittee.mutate({ name, imageUrl: imageUrl || null });
   }
 
@@ -101,7 +110,7 @@ export function CommitteeAdminContent() {
               {t('committees.admin.newCommittee')}
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="max-h-[90dvh] overflow-y-auto">
             <form className="space-y-5" onSubmit={submitCreate}>
               <DialogHeader>
                 <DialogTitle>
@@ -121,13 +130,13 @@ export function CommitteeAdminContent() {
                 >
                   {t('common.cancel')}
                 </Button>
-                <Button type="submit" disabled={createCommittee.isPending}>
-                  {createCommittee.isPending ? (
+                <Button type="submit" disabled={saving}>
+                  {saving ? (
                     <Loader2 className="animate-spin" />
                   ) : (
                     <Plus />
                   )}
-                  {createCommittee.isPending
+                  {saving
                     ? t('committees.admin.creating')
                     : t('committees.admin.createCommittee')}
                 </Button>
@@ -178,17 +187,7 @@ export function CommitteeFields({
           required
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="committee-image-url">
-          {t('committees.admin.imageUrl')} ({t('committees.admin.optional')})
-        </Label>
-        <Input
-          id="committee-image-url"
-          name="imageUrl"
-          type="url"
-          defaultValue={defaults?.imageUrl ?? ''}
-        />
-      </div>
+      <CatalogImageField kind="committee" initialUrl={defaults?.imageUrl} />
     </div>
   );
 }

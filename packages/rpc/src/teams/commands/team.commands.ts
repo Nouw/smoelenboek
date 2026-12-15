@@ -6,6 +6,7 @@ export class CreateTeamCommand {
     public readonly category: TeamCategory,
     public readonly actorUserId: string,
     public readonly imageUrl: string | null = null,
+    public readonly id?: string,
   ) {}
 }
 

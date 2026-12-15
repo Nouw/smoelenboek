@@ -53,7 +53,7 @@ export class CreateTeamHandler
 
     const event = TeamCreatedEvent.create(
       {
-        teamId: randomUUID(),
+        teamId: command.id ?? randomUUID(),
         name: command.name,
         category: command.category,
         imageUrl: command.imageUrl,
