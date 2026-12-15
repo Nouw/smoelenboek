@@ -83,14 +83,17 @@ const dictionaries = {
       error: 'Laden mislukt.',
       retry: 'Opnieuw proberen',
     },
+    theme: { label: 'Weergave', system: 'Systeem', light: 'Licht', dark: 'Donker' },
     home: {
+      club: 'Vereniging',
+      contact: 'Contact',
       birthdaysDescription: 'Bekijk wie er binnenkort jarig is.',
       tenureDescription: 'Bekijk wie het langst lid is van Protos.',
       vcpDescription: 'Contactgegevens van vertrouwenscontactpersonen (VCP).',
-      title: 'Teams',
-      description: 'Overzicht van leden, teams, commissies en documenten.',
-      teamsDescription: 'Teamlidmaatschappen, rollen en contactgegevens.',
-      committeesDescription: 'Werkgroepen en commissieverantwoordelijkheden.',
+      title: 'Smoelenboek',
+      description: 'Vind je team, bekijk de commissies of breng je stem uit.',
+      teamsDescription: 'Bekijk alle teams en spelers.',
+      committeesDescription: 'Ontdek wie wat doet.',
       documentsDescription: 'Gedeelde documenten en interne referenties.',
       protototoDescription: 'Overzicht van Protototo-deelname.',
       pollsDescription: 'Stem op actuele verenigingspeilingen.',
@@ -717,14 +720,17 @@ const dictionaries = {
       error: 'Could not load members.',
       retry: 'Try again',
     },
+    theme: { label: 'Appearance', system: 'System', light: 'Light', dark: 'Dark' },
     home: {
+      club: 'Club',
+      contact: 'Contact',
       birthdaysDescription: 'See whose birthday is coming up.',
       tenureDescription: 'See who has been at Protos the longest.',
       vcpDescription: 'Contact details for confidential contact persons (VCP).',
-      title: 'Teams',
-      description: 'Overview of members, teams, committees, and documents.',
-      teamsDescription: 'Team memberships, roles, and contact details.',
-      committeesDescription: 'Working groups and committee responsibilities.',
+      title: 'Member directory',
+      description: 'Find your team, explore committees or cast your vote.',
+      teamsDescription: 'Explore teams and players.',
+      committeesDescription: 'See who does what.',
       documentsDescription: 'Shared documents and internal references.',
       protototoDescription: 'Overview of Protototo participation.',
       pollsDescription: 'Vote in current association polls.',
@@ -1301,7 +1307,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(defaultLocale);
 
   useEffect(() => {
-    const storedLocale = window.localStorage.getItem(localeStorageKey);
+    let storedLocale: string | null = null;
+    try {
+      storedLocale = window.localStorage.getItem(localeStorageKey);
+    } catch {
+      // Storage is optional for both language and theme preferences.
+    }
 
     if (isLocale(storedLocale)) {
       setLocaleState(storedLocale);
@@ -1317,7 +1328,11 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       locale,
       setLocale(nextLocale) {
         setLocaleState(nextLocale);
-        window.localStorage.setItem(localeStorageKey, nextLocale);
+        try {
+          window.localStorage.setItem(localeStorageKey, nextLocale);
+        } catch {
+          // Keep the language in memory.
+        }
         document.documentElement.lang = nextLocale;
       },
       t(key) {

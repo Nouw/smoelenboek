@@ -96,3 +96,17 @@ event ordering; it is not a browser-engine or physical-device test.
 For iPhone release verification: focus search, type at least two characters, tap
 a result with the keyboard visible, and confirm its profile opens. Also scroll
 the result list without navigating, and check desktop click and ArrowDown/Enter.
+
+## Protos theme
+
+Use the sun or moon menu in the header or on the login screen. System follows
+the device, including changes while the page is open. Light and Dark override
+it. Preferences use the browser's `protos-theme` key, shared across tabs on
+the same origin. If storage is unavailable, the choice lasts until reload.
+
+Edit the light and dark shadcn tokens in `app/globals.css`. Jersey red marks
+primary actions, active navigation and Teams. Committees keeps its teal accent.
+The header uses a text-only home link. Other destinations inherit the card palette.
+Run `pnpm test` for text contrast (minimum 4.5:1) and `pnpm eval` for theme
+startup, live changes and all nine home links. Check the Dutch VCP label,
+keyboard focus and theme menu at phone and desktop widths.

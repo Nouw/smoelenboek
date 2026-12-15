@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeSwitcher } from '@/components/theme-switcher';
 import { AppSidebar } from '@/components/app-sidebar';
 import { authClient } from '@/lib/auth-client';
 import { useI18n } from '@/lib/i18n';
@@ -15,6 +16,7 @@ import {
 } from '@repo/ui/components/card';
 import { Input } from '@repo/ui/components/input';
 import { Label } from '@repo/ui/components/label';
+import { Volleyball } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SidebarInset, SidebarProvider } from '@repo/ui/components/sidebar';
@@ -63,6 +65,7 @@ function PublicProtototoLayout({
             {t('common.smoelenboek')} · {t('nav.protototo')}
           </Link>
           <div className="flex items-center gap-1">
+            <ThemeSwitcher />
             <LanguageSwitcher />
             <Button asChild size="sm" variant="outline">
               <Link href="/">{t('auth.login')}</Link>
@@ -105,9 +108,13 @@ function LoginLayout() {
 
   return (
     <main className="bg-background text-foreground flex min-h-svh items-center justify-center px-5 py-10">
-      <Card className="w-full max-w-sm rounded-lg">
-        <CardHeader className="text-center">
-          <CardTitle className="text-2xl">Smoelenboek</CardTitle>
+      <div className="absolute right-4 top-4"><ThemeSwitcher /></div>
+      <Card className="w-full max-w-sm rounded-2xl shadow-sm">
+        <CardHeader className="gap-2">
+          <div className="text-primary mb-3 flex items-center gap-2 text-sm font-bold">
+            <Volleyball aria-hidden="true" className="size-6" /> USV Protos
+          </div>
+          <CardTitle className="text-3xl tracking-tight">Smoelenboek</CardTitle>
           <CardDescription>{t('auth.loginSubtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -163,7 +170,7 @@ function AuthenticatedLayout({
         <SiteHeader />
         <div className="flex flex-1">
           <AppSidebar />
-          <SidebarInset>
+          <SidebarInset className="min-w-0">
             <section className="flex flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
               {children}
             </section>

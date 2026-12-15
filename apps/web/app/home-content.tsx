@@ -1,5 +1,6 @@
 'use client';
 
+import { Card } from '@repo/ui/components/card';
 import { useI18n, type TranslationKey } from '@/lib/i18n';
 import {
   dataNavigationItems,
@@ -18,7 +19,10 @@ const homeCopy = {
     label: 'nav.committees',
     description: 'home.committeesDescription',
   },
-  birthdays: { label: 'nav.birthdays', description: 'home.birthdaysDescription' },
+  birthdays: {
+    label: 'nav.birthdays',
+    description: 'home.birthdaysDescription',
+  },
   tenure: { label: 'nav.tenure', description: 'home.tenureDescription' },
   documents: {
     label: 'nav.documents',
@@ -41,43 +45,61 @@ const homeCopy = {
   { label: TranslationKey; description: TranslationKey }
 >;
 
+const featured = homeNavigationItems.filter(
+  ({ key }) => key === 'teams' || key === 'committees',
+);
+const contact = homeNavigationItems.filter(({ key }) => key === 'vcp');
+const club = homeNavigationItems.filter(
+  ({ key }) => key !== 'teams' && key !== 'committees' && key !== 'vcp',
+);
+
 export function HomeContent() {
   const { t } = useI18n();
 
+  function links(items: readonly HomeNavigationItem[]) {
+    return items.map((item) => {
+      const copy = homeCopy[item.key];
+      return (
+        <SectionPlaceholder
+          key={item.key}
+          item={item}
+          label={t(copy.label)}
+          description={t(copy.description)}
+        />
+      );
+    });
+  }
+
+  function group(title: TranslationKey, items: readonly HomeNavigationItem[]) {
+    return (
+      <section className="min-w-0 space-y-3">
+        <h2 className="text-lg font-semibold tracking-tight">{t(title)}</h2>
+        <Card className="gap-0 divide-y rounded-2xl py-0 shadow-xs">
+          {links(items)}
+        </Card>
+      </section>
+    );
+  }
+
   return (
-    <>
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold tracking-normal">
+    <div className="@container mx-auto w-full max-w-6xl space-y-7">
+      <header className="space-y-2">
+        <p className="text-primary text-xs font-bold tracking-[0.16em]">
+          USV PROTOS
+        </p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           {t('home.title')}
         </h1>
         <p className="text-muted-foreground text-sm">{t('home.description')}</p>
+      </header>
+      <div className="grid gap-4 @2xl:grid-cols-2">{links(featured)}</div>
+      <div className="grid gap-6 @2xl:grid-cols-2">
+        {group('home.club', club)}
+        <div className="min-w-0 space-y-6">
+          {group('nav.data', dataNavigationItems)}
+          {group('home.contact', contact)}
+        </div>
       </div>
-      <HomeGrid items={homeNavigationItems} />
-      <section aria-labelledby="data-heading" className="space-y-4">
-        <h2 id="data-heading" className="text-xl font-semibold">
-          {t('nav.data')}
-        </h2>
-        <HomeGrid items={dataNavigationItems} />
-      </section>
-    </>
-  );
-}
-
-function HomeGrid({ items }: { items: readonly HomeNavigationItem[] }) {
-  const { t } = useI18n();
-  return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {items.map((item) => {
-        const copy = homeCopy[item.key];
-        return (
-          <SectionPlaceholder
-            key={item.key}
-            item={item}
-            label={t(copy.label)}
-            description={t(copy.description)}
-          />
-        );
-      })}
     </div>
   );
 }
